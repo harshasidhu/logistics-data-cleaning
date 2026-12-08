@@ -1,0 +1,34 @@
+@"
+# Data Collection and Cleaning Strategies in Logistics
+
+Week 1 internship task by J. Harsha Vardhan.
+
+## What this project is
+Loading, checking and cleaning logistics data with Python (pandas). I used the DataCo Smart Supply Chain dataset from Kaggle (180,519 order rows, 53 columns) and its website access logs (469,977 rows).
+
+## Main work done
+- Loaded the files (the main file needs encoding="latin-1")
+- Found data quality problems before changing anything
+- Fixed 3 rows where city, state and zipcode were in the wrong columns
+- Restored leading zeros on 75,508 zipcodes
+- Checked 4,657 shipping-day mismatches (calendar-day definition, not errors)
+- Started translating Spanish country names to English
+- Removed 3,249 duplicate rows from the access logs
+
+## Folder structure
+- notebooks/ : 01_load_and_preview.ipynb (main dataset), 02_logs.ipynb (access logs)
+- reports/ : the full Word report
+- src/ : reusable cleaning code (to be added)
+- data/ : not included in this repo because the files are large
+
+## How to run
+1. Install Python, then: pip install pandas matplotlib jupyter
+2. Download the dataset from Kaggle: https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis
+3. Put the 3 CSV files in data/raw/
+4. Run the notebooks in order
+
+## Still to finish
+- Complete the Order Country translation
+- Move the cleaning code from the notebooks into src/
+- Clean text columns in the logs
+"@ | Set-Content README.md -Encoding UTF8
