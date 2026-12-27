@@ -1,0 +1,7 @@
+This report builds a supply chain network optimization model in Python for the DataCo logistics data. The question is which of six candidate warehouses should be opened to serve five markets at the lowest yearly cost. Yearly and monthly demand come from the cleaned DataCo orders (136,435 units a year). Warehouse costs, capacities, shipping rates and transit times are my own stated assumptions, and I test how sensitive the answer is to the costs.
+
+I formulated the problem as a mixed-integer linear program with 30 shipping variables and 6 open/closed variables, and solved it with SciPy's milp function. One reusable function runs every scenario: delivery promises, warehouse closures, demand growth, extra capacity, cost changes and yearly changes in the market mix.
+
+The cheapest network is Miami, Rotterdam and Singapore at 1,417,747 USD a year, but it cannot serve all customers if any one site closes. Adding Sao Paulo costs 12.7% more on paper, protects against any single closure and cuts the slowest lane from 6 days to 4. When I replayed 33 real months, the cheapest network cost 36.1% more than the yearly plan, because one market often dominates for months. This shows that flexible capacity matters more than the exact choice of sites.
+
+I checked the solver by hand on a small example, by testing all 64 combinations of sites, and with a separate script. The report ends with a recommendation, an action plan, limitations, improvements and the annotated core code. The full notebook is in the GitHub repository.
